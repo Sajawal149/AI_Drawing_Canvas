@@ -41,8 +41,8 @@ def process_and_generate(input_img, hint, strength):
     if input_img is None:
         return None, "Please provide a sketch!", None
 
-    # --- Step A: Pre-processing ---
-    # Gradio's Sketchpad returns a dict with 'composite', 'layers', and 'background'
+    # --- Step A: Pre-processing --- Pre-processing the system that you draw.
+    # Gradio's Sketchpad returns a dict with 'composite', 'layers', and 'background.'
     if isinstance(input_img, dict):
         raw_img = np.array(input_img['composite'].convert("RGB"))
     else:
@@ -57,7 +57,7 @@ def process_and_generate(input_img, hint, strength):
     processed_sketch = cv2.bitwise_not(edges)
     processed_pil = Image.fromarray(cv2.cvtColor(processed_sketch, cv2.COLOR_GRAY2RGB))
 
-    # --- Step B: Recognition ---
+    # --- Step B: Recognition --- this code here is for the recognition of the drawing that you made
     labels = ["car", "house", "cat", "dog", "tree", "flower", "airplane", "bicycle", "guitar", "shoe"]
     prompts = [f"a sketch of a {l}" for l in labels]
 
